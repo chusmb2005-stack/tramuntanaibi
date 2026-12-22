@@ -82,7 +82,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-grad
 /* ---------- Pila vertical: apartados de cada categoría ---------- */
 .stack{
   height:100%;overflow-y:auto;overflow-x:hidden;
-  scroll-snap-type:y proximity;scroll-behavior:smooth;overscroll-behavior-y:contain;
+  scroll-behavior:smooth;overscroll-behavior-y:contain;
   scrollbar-width:none;
 }
 .stack::-webkit-scrollbar{display:none}
@@ -494,7 +494,7 @@ function bootCarta(){
     window.__cartaListo=true;
     var raf=0,L=function(){return window.__carta};
     deck.addEventListener('scroll',function(){if(raf)return;raf=requestAnimationFrame(function(){raf=0;L().scroll()})},{passive:true});
-    window.addEventListener('resize',function(){L().resize()});
+    var ancho=innerWidth;window.addEventListener('resize',function(){if(innerWidth===ancho)return;ancho=innerWidth;L().resize()});   /* si solo cambia el alto (barra del navegador), la carta no se mueve */
     prevBtn.addEventListener('click',function(){L().go(L().cur()-1)});
     nextBtn.addEventListener('click',function(){L().go(L().cur()+1)});
     document.addEventListener('keydown',function(e){
