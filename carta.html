@@ -90,9 +90,9 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-grad
 .page + .page{border-top:1px solid var(--roast)}
 
 /* Primera pantalla: foto + título de la categoría */
-.hero{flex:none;position:relative;height:30%;min-height:150px;max-height:260px;background:linear-gradient(135deg,var(--roast),var(--ink))}
+.hero{flex:none;position:relative;height:clamp(170px,28vh,270px);background:linear-gradient(135deg,var(--roast),var(--ink))}
 .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,249,236,.05) 25%,rgba(255,249,236,.98) 100%)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,249,236,0) 42%,rgba(255,249,236,.8) 74%,#FFF9EC 100%)}
 .hero-title{position:absolute;left:1.25rem;right:2.4rem;bottom:.8rem;z-index:1}
 .when{display:inline-block;font-size:.85rem;font-weight:700;color:var(--nogal);background:var(--copper);padding:.18rem .6rem;border-radius:99px;margin-bottom:.4rem}
 .hero-title h2{font-family:var(--serif);font-weight:700;font-size:clamp(1.6rem,7.5vw,2.1rem);line-height:1.05}
@@ -219,7 +219,7 @@ function trImg(el,name,fallback){
    ===================================================================== */
 var MENU=[
   {id:'cafes',title:'Cafés & Desayunos',when:'Desde las 8:30',
-   photo:'https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=900&q=70',
+   photo:'img/cat-cafes.webp',
    lead:'Café de tueste artesano. Leche sin lactosa o bebida vegetal, consúltanos.',
    groups:[
     {name:'Cafés',items:[
@@ -237,7 +237,7 @@ var MENU=[
       ['Croissant a la plancha','2,20 €','Con mantequilla y mermelada, o relleno de jamón y queso (+0,80 €).']]}
    ]},
   {id:'tapas',title:'Tapas & Picoteo',when:'Para compartir',
-   photo:'https://images.unsplash.com/photo-1515443961218-a51367888e4b?auto=format&fit=crop&w=900&q=70',
+   photo:'img/cat-tapas.webp',
    lead:'Pregunta por las tapas del día.',
    groups:[
     {name:'Tapas clásicas',items:[
@@ -252,7 +252,7 @@ var MENU=[
       ['Nachos Tramuntana','8,50 €','Con queso fundido, guacamole, pico de gallo y jalapeños.']]}
    ]},
   {id:'bocadillos',title:'Bocadillos & Sándwiches',when:'Mediodía y noche',
-   photo:'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=900&q=70',
+   photo:'img/cat-bocadillos.webp',
    lead:'Con patatas fritas caseras (salvo los sándwiches fríos).',
    groups:[
     {name:'Bocadillos',items:[
@@ -266,7 +266,7 @@ var MENU=[
       ['Sándwich vegetal','4,50 €','Lechuga, tomate, huevo, atún, espárragos y mayonesa.']]}
    ]},
   {id:'cervezas',title:'Cervezas',when:'Al caer la tarde',
-   photo:'https://images.unsplash.com/photo-1608270586620-248524c67de9?auto=format&fit=crop&w=900&q=70',
+   photo:'img/cat-cervezas.webp',
    lead:'Grifo, botella y artesanas de todo el mundo. Déjate aconsejar.',
    groups:[
     {name:'De grifo',items:[
@@ -282,7 +282,7 @@ var MENU=[
       ['Cerveza sin alcohol','2,50 €','Disponible también sin gluten, consúltanos.']]}
    ]},
   {id:'cocteles',title:'Coctelería & Copas',when:'De noche',
-   photo:'https://images.unsplash.com/photo-1470337458703-46ad1756a187?auto=format&fit=crop&w=900&q=70',
+   photo:'img/cat-cocteles.webp',
    lead:'Preparados al momento, con hielo de calidad.',
    groups:[
     {name:'Cócteles',items:[
