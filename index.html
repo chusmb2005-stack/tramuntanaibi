@@ -462,21 +462,44 @@ footer :focus-visible{outline-color:var(--neon)}
     {n:'Sábado',s:[[540,840],[1020,1440]]}
   ];
   var HORARIO_URL='https://docs.google.com/spreadsheets/d/1j95VYi6wmIEYJ1HAUu96MOBv_wDKIOze5eoJGfa4j44/gviz/tq?tqx=out:csv&headers=1&sheet=Horario';
-  var CACHE_KEY='tr-horario-v1';
+  var CACHE_KEY='tr-horario-v2';
   var order=[1,2,3,4,5,6,0];
   function fmt(m){var h=Math.floor(m/60)%24,mm=m%60;return (h<10?'0':'')+h+':'+(mm<10?'0':'')+mm}
 
   /* Hora actual en Madrid */
   function now(){
-    var p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Madrid',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date()),o={};
+    var p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Madrid',weekday:'short',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date()),o={};
     p.forEach(function(x){o[x.type]=x.value});
     var map={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6};
-    return {d:map[o.weekday],m:(parseInt(o.hour,10)%24)*60+parseInt(o.minute,10)};
+    return {d:map[o.weekday],m:(parseInt(o.hour,10)%24)*60+parseInt(o.minute,10),f:o.year+'-'+o.month+'-'+o.day};
+  }
+
+  /* ---- Cierres con fecha (filas «Cierre» de la hoja) ---- */
+  var MESES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+  function mas(f,k){var p=f.split('-');return new Date(Date.UTC(+p[0],p[1]-1,+p[2]+k)).toISOString().slice(0,10)}
+  function largo(f){var p=f.split('-');return +p[2]+' de '+MESES[p[1]-1]}
+  /* «25/12/2026», «25/12» (todos los años) o «24/12/2026-26/12/2026» -> {a,b,motivo,anual} */
+  function cierre(x,motivo){
+    var m=String(x||'').match(/\d{1,2}[\/.]\d{1,2}(?:[\/.]\d{2,4})?/g);if(!m)return null;
+    var anual=false,v=m.slice(0,2).map(function(s){
+      var p=s.split(/[\/.]/);if(+p[1]<1||+p[1]>12||+p[0]<1||+p[0]>31)return null;
+      var y=p[2]?(p[2].length===2?'20'+p[2]:p[2]):'';if(!y)anual=true;
+      return y+'-'+('0'+p[1]).slice(-2)+'-'+('0'+p[0]).slice(-2);
+    });
+    if(!v[0]||(v.length>1&&!v[1]))return null;
+    if(anual)v=v.map(function(s){return s.slice(-6)});
+    return {a:v[0],b:v[1]||v[0],motivo:String(motivo||'').trim(),anual:anual};
+  }
+  function cerrado(C,f){
+    return (C||[]).filter(function(c){
+      var x=c.anual?f.slice(4):f;
+      return c.a<=c.b?(x>=c.a&&x<=c.b):(x>=c.a||x<=c.b);   /* 24/12-02/01 da la vuelta al año */
+    })[0]||null;
   }
   var t=now();
 
   /* Mantiene al día los horarios de los datos estructurados que lee Google (JSON-LD) */
-  function jsonLd(H){
+  function jsonLd(H,C){
     var el=document.querySelector('script[type="application/ld+json"]'),o;if(!el)return;
     try{o=JSON.parse(el.textContent)}catch(e){return}
     var EN=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],sp=[];
@@ -485,27 +508,34 @@ footer :focus-visible{outline-color:var(--neon)}
       /* si cierra pasada la medianoche (p. ej. 01:30), la parte de después de las 00:00 pertenece al día siguiente */
       if(r[1]>1440)sp.push({'@type':'OpeningHoursSpecification',dayOfWeek:EN[(i+1)%7],opens:'00:00',closes:fmt(r[1]-1440)});
     })});
-    o.openingHoursSpecification=sp;el.textContent=JSON.stringify(o);
+    o.openingHoursSpecification=sp;
+    var hoy=now().f,es=[];
+    for(var k=0;k<60;k++){var f=mas(hoy,k);if(cerrado(C,f))es.push({'@type':'OpeningHoursSpecification',validFrom:f,validThrough:f,opens:'00:00',closes:'00:00'})}
+    if(es.length)o.specialOpeningHoursSpecification=es;else delete o.specialOpeningHoursSpecification;
+    el.textContent=JSON.stringify(o);
   }
 
   /* Pinta la lista del horario, el estado «abierto/cerrado» y los avisos */
   var ultimo=null,minuto=-1;
-  function pintar(H,avisos){
-    ultimo=[H,avisos];
-    jsonLd(H);
+  function pintar(H,avisos,C){
+    ultimo=[H,avisos,C];
+    jsonLd(H,C);
     var t=now(),html='';minuto=t.m;
     order.forEach(function(i){
       var d=H[i],cls='day'+(i===t.d?' today':'')+(d.s.length?'':' closed');
       var body=d.s.length?d.s.map(function(r){return '<span>'+fmt(r[0])+' a '+fmt(r[1])+'</span>'}).join(''):'<span>Cerrado</span>';
+      /* si ese día cae en un cierre durante los próximos siete días, manda el cierre */
+      var f=mas(t.f,(i-t.d+7)%7);
+      if(d.s.length&&cerrado(C,f)){cls+=' closed';body='<span>Cerrado '+(f===t.f?'hoy':'el '+largo(f))+'</span>'}
       html+='<div class="'+cls+'"><dt>'+d.n+(i===t.d?'<small>Hoy</small>':'')+'</dt><dd>'+body+'</dd></div>';
     });
     document.getElementById('days').innerHTML=html;
 
     var st=document.getElementById('status'),tx=document.getElementById('status-text');
-    var today=H[t.d].s,openNow=null;
+    var hoyC=cerrado(C,t.f),today=hoyC?[]:H[t.d].s,openNow=null;
     today.forEach(function(r){if(t.m>=r[0]&&t.m<r[1])openNow=r});
     /* turno de ayer que se alarga pasada la medianoche (cierra a la 01:30, por ejemplo) */
-    H[(t.d+6)%7].s.forEach(function(r){if(r[1]>1440&&t.m+1440<r[1])openNow=[r[0],r[1]]});
+    if(!cerrado(C,mas(t.f,-1)))H[(t.d+6)%7].s.forEach(function(r){if(r[1]>1440&&t.m+1440<r[1])openNow=[r[0],r[1]]});
     st.classList.toggle('open',!!openNow);
     /* solo se escribe si cambia: así los lectores de pantalla no lo repiten cada minuto */
     function decir(x){if(tx.textContent!==x)tx.textContent=x}
@@ -514,11 +544,12 @@ footer :focus-visible{outline-color:var(--neon)}
     }else{
       var next=null,label='';
       today.forEach(function(r){if(!next&&t.m<r[0]){next=r;label='hoy a las '+fmt(r[0])}});
-      for(var k=1;k<=7&&!next;k++){
+      for(var k=1;k<=60&&!next;k++){
         var di=(t.d+k)%7;
-        if(H[di].s.length){next=H[di].s[0];label=(k===1?'mañana':'el '+H[di].n.toLowerCase())+' a las '+fmt(next[0])}
+        if(H[di].s.length&&!cerrado(C,mas(t.f,k))){next=H[di].s[0];label=(k===1?'mañana':'el '+(k<7?H[di].n.toLowerCase():largo(mas(t.f,k))))+' a las '+fmt(next[0])}
       }
-      decir(next?'Cerrado ahora. Abrimos '+label:'Cerrado ahora.');
+      var cab=hoyC?'Cerrado hoy'+(hoyC.motivo?' ('+hoyC.motivo+')':'')+'.':'Cerrado ahora.';
+      decir(next?cab+' Abrimos '+label:cab);
     }
 
     ['aviso-hero','aviso-visita'].forEach(function(id){
@@ -556,21 +587,22 @@ footer :focus-visible{outline-color:var(--neon)}
   }
   var NOMBRES=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'],CLAVES=NOMBRES.map(norm);
   function leer(rows){
-    var dias={},avisos=[],n=0;
+    var dias={},avisos=[],cierres=[],n=0;
     rows.slice(1).forEach(function(r){
       var d=norm(r[0]);
       if(d==='aviso'){var m=String(r[1]||'').trim();if(m)avisos.push(m);return}
+      if(d==='cierre'){var c=cierre(r[1],r[2]);if(c)cierres.push(c);return}
       var i=CLAVES.indexOf(d);if(i<0)return;
       var s=[];[r[1],r[2]].forEach(function(c){var x=turno(c);if(x)s.push(x)});
       dias[i]=s;n++;
     });
     if(n<7)return null;           /* hoja incompleta: se queda el horario habitual */
-    return {H:NOMBRES.map(function(nm,i){return {n:nm,s:dias[i]}}),avisos:avisos};
+    return {H:NOMBRES.map(function(nm,i){return {n:nm,s:dias[i]}}),avisos:avisos,cierres:cierres};
   }
 
   var cached=null;
   try{cached=JSON.parse(localStorage.getItem(CACHE_KEY)||'null')}catch(e){}
-  pintar(cached?cached.H:DEFAULT_H,cached?cached.avisos:[]);
+  pintar(cached?cached.H:DEFAULT_H,cached?cached.avisos:[],cached?cached.cierres:[]);
   if(window.fetch){
     var ctl=window.AbortController?new AbortController():null,to=setTimeout(function(){ctl&&ctl.abort()},6000);
     fetch(HORARIO_URL+'&t='+Date.now(),{cache:'no-store',signal:ctl?ctl.signal:undefined})
@@ -579,12 +611,12 @@ footer :focus-visible{outline-color:var(--neon)}
         clearTimeout(to);
         var d=leer(parseCSV(x));if(!d)return;
         try{localStorage.setItem(CACHE_KEY,JSON.stringify(d))}catch(e){}
-        pintar(d.H,d.avisos);
+        pintar(d.H,d.avisos,d.cierres);
       }).catch(function(){clearTimeout(to)});
   }
 
   /* Si la página se queda abierta (o se vuelve a ella), «Abierto ahora» y el día de hoy siguen a la hora */
-  function alDia(){if(!document.hidden&&ultimo&&now().m!==minuto)pintar(ultimo[0],ultimo[1])}
+  function alDia(){if(!document.hidden&&ultimo&&now().m!==minuto)pintar(ultimo[0],ultimo[1],ultimo[2])}
   setInterval(alDia,30000);
   document.addEventListener('visibilitychange',alDia);
 

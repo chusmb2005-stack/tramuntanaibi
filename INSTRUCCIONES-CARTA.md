@@ -21,6 +21,14 @@ Cada fila es un producto. Columnas:
 | Descripcion | Opcional |
 | Estrella | `SI` para destacarlo |
 | Disponible | `NO` para ocultarlo sin borrarlo (agotado) |
+| Alergenos | Se eligen del desplegable, o se escriben separados por comas: `Gluten, Huevos` |
+
+### Alérgenos
+- Los 14 oficiales: Gluten, Crustáceos, Huevos, Pescado, Cacahuetes, Soja, Lácteos, Frutos secos, Apio, Mostaza, Sésamo, Sulfitos, Altramuces, Moluscos.
+- **Casilla vacía** = no se sabe: la web pone «pregunta al personal». Solo si se ha comprobado que no lleva ninguno, escribir `Ninguno`.
+- Los actuales están deducidos de las descripciones (22/12/2026), **no confirmados**. El dueño debe revisarlos uno a uno, con las etiquetas de sus proveedores (salsas, pan, embutidos, licores).
+- Cuando estén todos revisados: en `carta.html`, cambiar `ALERGENOS_CONFIRMADOS=false` por `true` para quitar el aviso de provisionales.
+
 
 - **Cambiar precio**: editar la celda. **Añadir**: nueva fila con una categoría/apartado existente.
 - El orden de la carta es el de la hoja.
@@ -44,5 +52,6 @@ Una fila por día (Lunes a Domingo) y dos turnos:
 - Sin turno de tarde: dejar Turno 2 vacío. Día cerrado: escribir `Cerrado` en Turno 1.
 - No cambiar los nombres de los días ni la fila 1.
 - **Avisos**: en la fila «Aviso», escribir el mensaje en Turno 1 (p. ej. «Cerrado el 24 de diciembre»). Sale en un recuadro amarillo junto al «Abierto ahora» de la portada y encima del horario. Para quitarlo, borrar el texto. Se pueden añadir más filas «Aviso».
+- **Cierres con fecha**: en una fila «Cierre», la fecha en Turno 1 (`25/12/2026`) y el motivo en Turno 2 (`Navidad`). Ese día la web pone «Cerrado hoy (Navidad)» y dice cuándo se vuelve a abrir. Para varios días, `10/08/2027-20/08/2027`. Sin año (`25/12`) se repite todos los años. Se pueden añadir más filas «Cierre»; la casilla de la fecha debe tener formato de texto sin formato (copiar una fila «Cierre» ya lo lleva).
 - El horario cambia el listado, el «Abierto ahora» y los avisos. Si la hoja falla o está incompleta (faltan días), la web usa el horario habitual guardado en `index.html`.
 - Limitación: el horario que ve Google en su ficha (datos estructurados de `index.html`) es fijo; si el horario cambia de forma permanente hay que actualizarlo también ahí.

@@ -53,7 +53,7 @@ var SHEET_CSV_URL='https://docs.google.com/spreadsheets/d/1j95VYi6wmIEYJ1HAUu96M
   function build(rows,base){
     if(rows.length<2)return {error:'vacia'};
     var h=rows[0].map(norm),col={};
-    ['categoria','apartado','producto','precio','descripcion','estrella','disponible'].forEach(function(k){col[k]=h.indexOf(k)});
+    ['categoria','apartado','producto','precio','descripcion','estrella','disponible','alergenos'].forEach(function(k){col[k]=h.indexOf(k)});
     if(col.categoria<0||col.producto<0||col.precio<0)return {error:'columnas'};
     function g(r,k){return col[k]<0?'':String(r[col[k]]||'').trim()}
 
@@ -68,7 +68,8 @@ var SHEET_CSV_URL='https://docs.google.com/spreadsheets/d/1j95VYi6wmIEYJ1HAUu96M
       var gn=g(r,'apartado')||cat,gk=clave(gn),grp=c._g[gk];
       if(!grp){grp={name:gn,items:[]};c._g[gk]=grp;c.groups.push(grp)}
       var it=[name,price(g(r,'precio')),g(r,'descripcion')];
-      if(['si','s','x','1','yes'].indexOf(norm(g(r,'estrella')))>=0)it.push(true);
+      if(['si','s','x','1','yes'].indexOf(norm(g(r,'estrella')))>=0)it[3]=true;
+      it[4]=TR.leerAlergenos(g(r,'alergenos'));   /* null = sin datos */
       grp.items.push(it);
     });
     if(!cats.length)return {error:'vacia'};

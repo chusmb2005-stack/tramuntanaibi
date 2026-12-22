@@ -17,6 +17,37 @@ window.TR=(function(){
   function icono(id){return S+(D[id]||D.otra)+'</svg>'}
   function corto(t){return String(t).split(/\s*(?:&|,|\/|\sy\s)\s*/)[0]}
 
+  /* Los 14 alérgenos de declaración obligatoria (Reglamento UE 1169/2011).
+     er: palabras con las que se reconocen en la columna «Alergenos» de la hoja */
+  var AL=[
+    ['gluten','Gluten',/glut|trigo|cereal/,'M12 21V8M12 8c-2-2-2-4 0-6 2 2 2 4 0 6zM12 13c-3 0-4-2-4-4 3 0 4 2 4 4zM12 13c3 0 4-2 4-4-3 0-4 2-4 4zM12 18c-3 0-4-2-4-4 3 0 4 2 4 4zM12 18c3 0 4-2 4-4-3 0-4 2-4 4z'],
+    ['crustaceos','Crustáceos',/crust|gamba|marisco/,'M18 5c-7-2-12 2-12 7s4 7 8 6M6 12h6M7 8l5 2M8 16l4-2M14 18l4 3M14 18l5-1M18 5l3-2M18 5l3 2'],
+    ['huevos','Huevos',/huevo/,'M12 3c4 0 7 6 7 10a7 7 0 0 1-14 0c0-4 3-10 7-10zM9 13a3 3 0 0 0 3 3'],
+    ['pescado','Pescado',/pescad|\bpez/,'M3 12c4-6 10-6 14 0-4 6-10 6-14 0zM17 12l4-4v8zM7.5 11v.01'],
+    ['cacahuetes','Cacahuetes',/cacahuet|mani\b/,'M9 3c4 0 5 3 4 5s0 3 2 4c4 3 2 9-3 9-4 0-6-4-4-7 1-2 1-3-1-5-2-3 0-6 2-6zM10 7v.01M12 16v.01M14 18v.01'],
+    ['soja','Soja',/soja/,'M4 18C4 10 10 4 20 4c0 8-6 14-16 14zM9 15v.01M12 12v.01M15 9v.01'],
+    ['lacteos','Lácteos',/lact|leche|queso/,'M9 3h6M10 3v4l-3 4v10h10V11l-3-4V3M7 14h10'],
+    ['frutos-secos','Frutos secos',/frutos? (de cascara|seco)|nuez|nueces|almendra/,'M5 10h14c0 6-3 9-7 11-4-2-7-5-7-11zM4 10c0-4 4-5 8-5s8 1 8 5M12 5V2'],
+    ['apio','Apio',/apio/,'M10 21V10M14 21V10M10 21h4M10 10C6 10 5 7 6 4c3 0 5 2 4 6zM14 10c4 0 5-3 4-6-3 0-5 2-4 6zM12 10V3'],
+    ['mostaza','Mostaza',/mostaza/,'M8 9h8l1 12H7zM10 9l2-6 2 6M9.5 14h5'],
+    ['sesamo','Sésamo',/sesamo/,'M8 4c2 2 2 4 0 6-2-2-2-4 0-6zM16 6c2 2 2 4 0 6-2-2-2-4 0-6zM11 14c2 2 2 4 0 6-2-2-2-4 0-6z'],
+    ['sulfitos','Sulfitos',/sulfit|azufre/,'M7 3h10c1 6-1 10-5 10S6 9 7 3zM12 13v8M8 21h8M7 7h10'],
+    ['altramuces','Altramuces',/altramu/,'M8 8a4 4 0 1 0 .01 0zM16 6a3 3 0 1 0 .01 0zM15 14a3.5 3.5 0 1 0 .01 0z'],
+    ['moluscos','Moluscos',/molusc|calamar|mejillon/,'M12 20C5 18 3 12 4 8c4-5 12-5 16 0 1 4-1 10-8 12zM12 20V5M12 20L7 6M12 20l5-14']
+  ].map(function(a){return {id:a[0],nombre:a[1],er:a[2],svg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+a[3]+'"/></svg>'}});
+  /* «Gluten, Huevos» -> {ids:['gluten','huevos'],otros:[]}; vacío -> null (sin datos); «Ninguno» -> lista vacía */
+  function leerAlergenos(t){
+    t=String(t||'').trim();if(!t)return null;
+    var r={ids:[],otros:[]};
+    t.split(/[,;\/+]|\sy\s/).forEach(function(x){
+      x=x.trim();var n=x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+      if(!n||/^(ninguno|sin alergenos|no)$/.test(n))return;
+      var a=AL.filter(function(k){return k.er.test(n)})[0];
+      if(!a)r.otros.push(x);else if(r.ids.indexOf(a.id)<0)r.ids.push(a.id);
+    });
+    return r;
+  }
+
   /* Lámpara de mimbre: campana trenzada con su bombilla */
   function lampara(alta){
     var i,s='',borde=alta?'M42 40Q60 30 78 40C92 70 98 100 98 132Q60 142 22 132C22 100 28 70 42 40Z':'M44 42Q60 32 76 42C100 58 108 90 110 122Q60 134 10 122C12 90 20 58 44 42Z';
@@ -46,5 +77,5 @@ window.TR=(function(){
     document.querySelectorAll('[data-lampara]').forEach(function(e){e.innerHTML='<i class="cable"></i>'+lampara(e.dataset.lampara==='alta')});
     document.querySelectorAll('[data-helecho]').forEach(function(e){e.innerHTML=helecho()});
   }
-  return {icono:icono,corto:corto,llenar:llenar};
+  return {alergenos:AL,leerAlergenos:leerAlergenos,icono:icono,corto:corto,llenar:llenar};
 })();
