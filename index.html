@@ -532,9 +532,11 @@ footer address{font-style:normal;color:var(--nogal-2);margin:.9rem 0 1.3rem}
   }
 
   /* Pinta la lista del horario, el estado «abierto/cerrado» y los avisos */
+  var ultimo=null,minuto=-1;
   function pintar(H,avisos){
+    ultimo=[H,avisos];
     jsonLd(H);
-    var t=now(),html='';
+    var t=now(),html='';minuto=t.m;
     order.forEach(function(i){
       var d=H[i],cls='day'+(i===t.d?' today':'')+(d.s.length?'':' closed');
       var body=d.s.length?d.s.map(function(r){return '<span>'+fmt(r[0])+' a '+fmt(r[1])+'</span>'}).join(''):'<span>Cerrado</span>';
@@ -548,8 +550,10 @@ footer address{font-style:normal;color:var(--nogal-2);margin:.9rem 0 1.3rem}
     /* turno de ayer que se alarga pasada la medianoche (cierra a la 01:30, por ejemplo) */
     H[(t.d+6)%7].s.forEach(function(r){if(r[1]>1440&&t.m+1440<r[1])openNow=[r[0],r[1]]});
     st.classList.toggle('open',!!openNow);
+    /* solo se escribe si cambia: así los lectores de pantalla no lo repiten cada minuto */
+    function decir(x){if(tx.textContent!==x)tx.textContent=x}
     if(openNow){
-      tx.textContent='Abierto ahora, hasta las '+fmt(openNow[1]);
+      decir('Abierto ahora, hasta las '+fmt(openNow[1]));
     }else{
       var next=null,label='';
       today.forEach(function(r){if(!next&&t.m<r[0]){next=r;label='hoy a las '+fmt(r[0])}});
@@ -557,11 +561,13 @@ footer address{font-style:normal;color:var(--nogal-2);margin:.9rem 0 1.3rem}
         var di=(t.d+k)%7;
         if(H[di].s.length){next=H[di].s[0];label=(k===1?'mañana':'el '+H[di].n.toLowerCase())+' a las '+fmt(next[0])}
       }
-      tx.textContent=next?'Cerrado ahora. Abrimos '+label:'Cerrado ahora.';
+      decir(next?'Cerrado ahora. Abrimos '+label:'Cerrado ahora.');
     }
 
     ['aviso-hero','aviso-visita'].forEach(function(id){
-      var av=document.getElementById(id);av.textContent='';
+      var av=document.getElementById(id),k=JSON.stringify(avisos||[]);
+      if(av.dataset.k===k)return;
+      av.dataset.k=k;av.textContent='';
       (avisos||[]).forEach(function(m){var p=document.createElement('p');p.textContent=m;av.appendChild(p)});
       av.hidden=!(avisos&&avisos.length);
     });
@@ -619,6 +625,11 @@ footer address{font-style:normal;color:var(--nogal-2);margin:.9rem 0 1.3rem}
         pintar(d.H,d.avisos);
       }).catch(function(){clearTimeout(to)});
   }
+
+  /* Si la página se queda abierta (o se vuelve a ella), «Abierto ahora» y el día de hoy siguen a la hora */
+  function alDia(){if(!document.hidden&&ultimo&&now().m!==minuto)pintar(ultimo[0],ultimo[1])}
+  setInterval(alDia,30000);
+  document.addEventListener('visibilitychange',alDia);
 
   /* De día / de noche: la sección cambia de luz */
   var sec=document.getElementById('nosotros'),tabs=sec.querySelectorAll('.moments button');

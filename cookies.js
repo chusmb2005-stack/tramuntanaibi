@@ -2,7 +2,7 @@
    Café Tramuntana · Aviso de cookies + Google Analytics 4
    ---------------------------------------------------------------------
    1. Pega aquí tu ID de medición de Google Analytics (empieza por "G-").
-      Mientras siga siendo G-XXXXXXXXXX, Analytics no se carga.
+      Mientras siga siendo G-XXXXXXXXXX, Analytics no se carga y el aviso no sale solo.
    2. Este archivo debe estar en la misma carpeta que index.html,
       carta.html y legal.html.
    ===================================================================== */
@@ -26,9 +26,12 @@ var GA_ID = 'G-XXXXXXXXXX';
     try { localStorage.setItem(KEY, JSON.stringify({ analytics: analytics, date: Date.now() })); } catch (e) {}
   }
 
+  /* ¿Hay un ID de Analytics de verdad? Sin él no hay cookies que aceptar y el aviso no sale solo */
+  var GA_LISTO = /^G-[A-Z0-9]+$/.test(GA_ID) && GA_ID !== 'G-XXXXXXXXXX';
+
   /* ---------- Google Analytics: solo se carga si el usuario acepta ---------- */
   function loadGA() {
-    if (gaLoaded || !/^G-[A-Z0-9]+$/.test(GA_ID) || GA_ID === 'G-XXXXXXXXXX') return;
+    if (gaLoaded || !GA_LISTO) return;
     gaLoaded = true;
     window.dataLayer = window.dataLayer || [];
     window.gtag = function () { dataLayer.push(arguments); };
@@ -132,7 +135,7 @@ var GA_ID = 'G-XXXXXXXXXX';
 
   function init() {
     var c = read();
-    if (c === null) show();
+    if (c === null) { if (GA_LISTO) show(); }
     else if (c.analytics) loadGA();
     document.addEventListener('click', function (e) {
       var t = e.target.closest && e.target.closest('[data-cookie-settings]');
