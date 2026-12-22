@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Café Tramuntana · Cafés, cervezas y tapas en Ibi</title>
 <meta name="description" content="Café Tramuntana, cafetería y bar en Av. de la Pau 34, Ibi. Cafés y desayunos por la mañana, cervezas, copas y cócteles por la noche.">
-<meta name="theme-color" content="#F7F7F4">
+<meta name="theme-color" content="#2B1D14">
 <link rel="canonical" href="https://chusmb2005-stack.github.io/tramuntanaibi/">
 <!-- Vista previa al compartir el enlace (WhatsApp, Instagram, Facebook…) -->
 <meta property="og:type" content="website">
@@ -59,324 +59,227 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Instrument+Sans:wght@400;500;600&family=Sacramento&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Sacramento&family=Sansita:wght@700;800&display=swap" rel="stylesheet">
 <style>
 /* =====================================================================
-   Café Tramuntana · el local en la pantalla
-   cal (pared encalada) · nogal (madera) · neón · helecho · baldosa
+   Café Tramuntana · mimbre, nogal y neón
+   La foto del local es la portada y su neón de verdad se enciende.
    ===================================================================== */
 :root{
-  --cal:#F7F7F4; --cal-2:#EEEDE8; --linea:#DCD9D1;
-  --nogal:#2B1D14; --nogal-2:#5E4E42; --madera:#8B5A2B;
-  --neon:#F5C451; --neon-core:#E9A92C; --glow:255,176,46;
-  --helecho:#4D6B3A; --baldosa:#8C8F90;
-  --noche:#1F1610; --noche-2:#2E2219; --noche-txt:#F3EBDD; --noche-muted:#C9B9A4;
-  --serif:'Cormorant Garamond',Georgia,serif;
-  --sans:'Instrument Sans',system-ui,sans-serif;
+  --mimbre:#E6CFA5; --mimbre-claro:#F4E6C9; --tostado:#C99F66; --castano:#6B4323; --nogal:#2B1D14; --nogal-2:#3D2717;
+  --neon:#F5C451; --neon-core:#F0A52A; --glow:255,176,46; --helecho:#4D6B3A;
+  --rotulo:'Sansita',Georgia,serif; --sans:'Alegreya Sans',system-ui,sans-serif;
   --script:'Sacramento','Brush Script MT',cursive;
-  --r:6px;
 }
+html[data-hora="tarde"]{--mimbre:#DEC08E;--mimbre-claro:#F0DDB9}
+html[data-hora="noche"]{--mimbre:#D2AE79;--mimbre-claro:#EAD3AA}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{background:var(--cal);color:var(--nogal);font-family:var(--sans);font-size:1.0625rem;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{background:var(--mimbre);color:var(--nogal);font-family:var(--sans);font-size:1.19rem;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img{max-width:100%;display:block}
 a{color:inherit}
-:focus-visible{outline:2px solid var(--madera);outline-offset:3px}
-.wrap{width:min(1120px,100% - 2.5rem);margin-inline:auto}
-section{padding:5.5rem 0}
-h2{font-family:var(--serif);font-weight:600;font-size:clamp(2.1rem,5.5vw,3rem);line-height:1.08;letter-spacing:-.005em;margin-bottom:1rem;text-wrap:balance}
-h3{font-family:var(--serif);font-weight:700;font-size:1.5rem;line-height:1.2}
-p{color:var(--nogal-2);max-width:58ch}
-
-.estado{display:flex;flex-wrap:wrap;align-items:center;gap:.7rem .9rem;margin-bottom:1.8rem}
-.estado .status{margin:0}
-.aviso{display:flex;gap:.7rem;align-items:flex-start;max-width:34rem;padding:.7rem 1rem;border-radius:var(--r);border-left:4px solid var(--neon-core);
-  background:rgba(var(--glow),.16);font-size:.95rem;font-weight:500;color:var(--nogal)}
-.aviso::before{content:"!";flex:none;display:grid;place-items:center;width:1.35rem;height:1.35rem;margin-top:.05rem;border-radius:50%;background:var(--neon-core);color:var(--nogal);font-weight:700;font-size:.85rem;line-height:1}
-.aviso[hidden]{display:none}
-.aviso p{color:inherit;max-width:none;margin:0}
-.aviso p+p{margin-top:.3rem}
-.aviso-visita{margin:1.4rem 0 0}
-/* ---------- Botones ---------- */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.85rem 1.4rem;border-radius:var(--r);font:inherit;font-weight:600;font-size:.97rem;text-decoration:none;border:1.5px solid var(--nogal);cursor:pointer;transition:background .2s,color .2s,box-shadow .2s}
+:focus-visible{outline:3px solid var(--castano);outline-offset:3px}
+.wrap{width:min(1160px,100% - 2.5rem);margin-inline:auto}
+.oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+h2{font-family:var(--rotulo);font-weight:800;font-size:clamp(2.3rem,6vw,3.9rem);line-height:1;letter-spacing:-.01em;margin-bottom:1rem;text-wrap:balance}
+h3{font-family:var(--rotulo);font-weight:700;font-size:1.65rem;line-height:1.12}
+p{max-width:56ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:50px;padding:.6rem 1.5rem;border-radius:99px;font:inherit;font-weight:700;text-decoration:none;border:2px solid currentColor;cursor:pointer;transition:background .2s,color .2s,box-shadow .2s}
 .btn-neon{background:var(--neon);border-color:var(--neon);color:var(--nogal)}
-.btn-neon:hover{box-shadow:0 0 0 4px rgba(var(--glow),.25),0 0 24px rgba(var(--glow),.55)}
-.btn-line{background:transparent;color:var(--nogal)}
-.btn-line:hover{background:var(--nogal);color:var(--cal)}
-.btn svg{width:18px;height:18px;flex:none}
+.btn-neon:hover{box-shadow:0 0 0 4px rgba(var(--glow),.3),0 0 26px rgba(var(--glow),.6)}
+.btn-line:hover{background:var(--nogal);border-color:var(--nogal);color:var(--mimbre-claro)}
+.btn svg{width:20px;height:20px;flex:none}
 
-/* ---------- Neón: el cartel del local ---------- */
-.neon{font-family:var(--script);font-weight:400;line-height:.9;color:var(--neon-core);
-  text-shadow:0 0 1px #fff7da,0 0 6px rgba(var(--glow),.9),0 0 18px rgba(var(--glow),.65),0 0 42px rgba(var(--glow),.45)}
-/* ---------- El letrero colgado: panel de metacrilato con neón, sujeto por dos hilos ---------- */
-.colgante{position:relative;display:inline-block;max-width:100%;margin:0 0 1.6rem;animation:caer 1.5s .2s both}
-.hilo{position:absolute;bottom:calc(100% + 13px);width:2px;height:200vh;border-radius:1px;
-  background:linear-gradient(90deg,#8d867d,#4a4038 55%,#2b1d14);box-shadow:2px 0 3px rgba(43,29,20,.25)}
-.hilo-i{left:calc(1.15rem + 5px)}
-.hilo-d{right:calc(1.15rem + 5px)}
-.pendulo{position:relative;transform-origin:50% calc(var(--techo,90px)*-1);animation:balanceo 3.2s .2s both}
-.panel{position:relative;
-  padding:2.5rem 2.1rem 0 1.72rem;border-radius:14px;
-  background:#fbfaf6;
-  border:1px solid rgba(43,29,20,.22);
-  /* grosor del metacrilato (canto) + sombra de contacto + sombra proyectada sobre la pared */
-  box-shadow:0 3px 0 #cdc8be,0 4px 1px rgba(43,29,20,.32),0 10px 14px -4px rgba(43,29,20,.32),
-             20px 34px 44px -14px rgba(43,29,20,.38)}
-/* La luz del neón tiñe el panel y la pared de alrededor */
-.colgante::after{content:"";position:absolute;inset:-70px -60px -90px;z-index:-1;pointer-events:none;border-radius:50%;
-  background:radial-gradient(ellipse at 50% 55%,rgba(255,176,46,.14),rgba(255,176,46,0) 65%);animation:luz 2.1s 1.55s both}
-.panel .neon{margin:0;position:relative}
-/* Pinzas de tender de madera: agarran el borde del panel y el hilo pasa por su cabeza */
-.madera{position:absolute;top:-25px;z-index:4;width:16px;height:46px;overflow:visible;pointer-events:none;
-  filter:drop-shadow(2px 5px 3px rgba(43,29,20,.5)) drop-shadow(0 1px 0 rgba(43,29,20,.3))}
-.madera.mi{left:calc(1.15rem - 2px)}
-.madera.md{right:calc(1.15rem - 2px)}
+/* ---------- Portada: la foto del local a toda pantalla ---------- */
+.hero{position:relative;height:max(100svh,600px);container-type:size;overflow:hidden;background:var(--nogal);color:#FFF6E2}
+.escena{--w:max(100cqw,186cqh);--n:42cqh;position:absolute;width:var(--w);aspect-ratio:1.6;
+  left:max(100cqw - var(--w),50cqw - .547*var(--w));top:calc(var(--n) - var(--w)/3.2)}
+.escena img{position:absolute;inset:0;width:100%;height:100%}
+/* el mismo neón, apagado, colocado encima del encendido */
+.escena .apagado{left:40.625%;top:42.5%;width:24.9375%;height:15.5%;inset-block-end:auto;inset-inline-end:auto;opacity:0;animation:encender 2.4s .5s both}
+.penumbra{position:absolute;inset:0;background:var(--nogal);opacity:0;animation:penumbra 2.4s .5s both}
+@keyframes encender{0%,12%,17%,30%,36%,44%{opacity:1}13%,16%{opacity:.25}31%,35%{opacity:.1}46%,60%{opacity:0}62%,64%{opacity:.6}66%,100%{opacity:0}}
+@keyframes penumbra{0%,30%{opacity:.5}13%,16%{opacity:.4}46%{opacity:.18}62%{opacity:.26}100%{opacity:0}}
+/* luz según la hora */
+.hora{position:absolute;inset:0;mix-blend-mode:multiply;background:none}
+[data-hora="tarde"] .hora{background:rgba(236,170,95,.38)}
+[data-hora="noche"] .hora{background:radial-gradient(ellipse 20% 17% at 54.7% 50%,#fffaf0 45%,rgba(255,214,140,.55) 68%,transparent),radial-gradient(ellipse 13% 22% at 28% 42%,#ffeec8 20%,transparent),radial-gradient(ellipse 13% 22% at 85.6% 36%,#ffeec8 20%,transparent),rgba(112,72,48,.86)}
+.hero::after{content:"";position:absolute;inset:52% 0 0;background:linear-gradient(transparent,rgba(43,29,20,.66) 26%,rgba(43,29,20,.93) 85%);pointer-events:none}
+.hero-text{position:absolute;z-index:2;inset:auto 0 0;padding-bottom:max(2rem,env(safe-area-inset-bottom))}
+.saludo{font-family:var(--rotulo);font-weight:800;font-size:clamp(2.5rem,5.2vw,4.8rem);line-height:.96;letter-spacing:-.015em;max-width:none;text-shadow:.045em .05em 0 var(--castano);text-wrap:balance}
+.status{display:flex;align-items:center;gap:.6rem;margin:.7rem 0 1.5rem;font-weight:500}
+.dot{width:.7rem;height:.7rem;border-radius:50%;background:#b9a58b;flex:none}
+.status.open .dot{background:var(--neon);box-shadow:0 0 10px 3px rgba(var(--glow),.8)}
+.hero-pie{display:flex;flex-wrap:wrap;gap:.2rem 1.6rem;margin-top:1.2rem}
+.hero-pie a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-underline-offset:5px;text-decoration-color:var(--neon)}
+.aviso{max-width:36rem;margin:0 0 1.2rem;padding:.7rem 1rem;border-radius:10px;background:var(--neon);color:var(--nogal);font-weight:700}
+.aviso[hidden]{display:none}
+.hero :focus-visible{outline-color:var(--neon)}
 
-/* El tubo de neón queda separado del panel y proyecta su sombra sobre él */
-.neon.flicker{color:#ffe39a;-webkit-text-stroke:.03em #f39a12;paint-order:stroke fill;
-  text-shadow:0 0 2px rgba(255,214,120,.9),0 0 7px rgba(var(--glow),.75),0 0 15px rgba(var(--glow),.28),4px 9px 7px rgba(43,29,20,.34);
-  animation:parpadeo 2.1s 1.55s both}
-/* Cae del techo con sus hilos y rebota un poco */
-@keyframes caer{
-  0%{transform:translateY(-115vh);animation-timing-function:cubic-bezier(.5,0,.9,.6)}
-  52%{transform:translateY(0);animation-timing-function:ease-out}
-  66%{transform:translateY(-3.5vh);animation-timing-function:ease-in}
-  78%{transform:translateY(0);animation-timing-function:ease-out}
-  88%{transform:translateY(-.8vh);animation-timing-function:ease-in-out}
-  100%{transform:translateY(0)}
-}
-/* Cuelga de los hilos y se balancea hasta pararse */
-@keyframes balanceo{
-  0%{transform:rotate(-4deg)}20%{transform:rotate(3deg)}40%{transform:rotate(-2.4deg)}
-  55%{transform:rotate(1.8deg)}70%{transform:rotate(-1.1deg)}83%{transform:rotate(.6deg)}
-  93%{transform:rotate(-.2deg)}100%{transform:rotate(0)}
-}
-/* Cae apagado (cristal pálido); al llegar, el neón parpadea hasta quedarse encendido */
-@keyframes parpadeo{
-  0%,7%,14%,21%,29%,36%{color:#e9e4d6;-webkit-text-stroke-color:#bdb5a2;text-shadow:3px 8px 6px rgba(43,29,20,.3)}
-  9%,12%{color:#ffeab0;-webkit-text-stroke-color:#d49a3a;text-shadow:0 0 5px rgba(var(--glow),.7),3px 8px 6px rgba(43,29,20,.3)}
-  23%,27%{color:#ffe7a8;-webkit-text-stroke-color:#e89a22;text-shadow:0 0 3px rgba(255,214,120,.75),0 0 9px rgba(var(--glow),.4),4px 9px 7px rgba(43,29,20,.32)}
-  64%,67%{color:#ffe7a8;-webkit-text-stroke-color:#e89a22;text-shadow:0 0 2px rgba(255,214,120,.65),0 0 6px rgba(var(--glow),.35),4px 9px 7px rgba(43,29,20,.32)}
-  38%,60%,70%,100%{color:#ffe39a;-webkit-text-stroke-color:#f39a12;text-shadow:0 0 2px rgba(255,214,120,.9),0 0 7px rgba(var(--glow),.75),0 0 15px rgba(var(--glow),.28),4px 9px 7px rgba(43,29,20,.34)}
-}
-/* Luz que el neón proyecta sobre el panel y la pared, al ritmo del parpadeo */
-@keyframes luz{
-  0%,7%,14%,21%,29%,36%{opacity:0}9%,12%{opacity:.45}23%,27%{opacity:.7}64%,67%{opacity:.6}38%,60%,70%,100%{opacity:1}
-}
+/* ---------- Burbujas de la carta ---------- */
+.burbujas{display:flex;gap:clamp(.2rem,2.4vw,2.2rem);list-style:none}
+.burbuja{flex:0 1 auto;min-width:0;display:grid;justify-items:center;gap:.45rem;text-decoration:none;font-weight:700;font-size:clamp(.86rem,1.5vw,1.2rem);line-height:1.1;text-align:center}
+.burbuja i{display:grid;place-items:center;width:clamp(56px,8.2vw,112px);aspect-ratio:1;border-radius:50%;background:var(--mimbre-claro);color:var(--nogal);transition:transform .3s cubic-bezier(.3,1.6,.5,1),background .2s,box-shadow .2s}
+.burbuja svg{width:60%;height:60%}
+.burbuja .r{fill:var(--tostado);fill-opacity:.55}
+.burbuja:hover i{transform:translateY(-6px) scale(1.05)}
+.burbuja.ahora i,.burbuja:hover i{background:var(--neon);box-shadow:0 0 0 3px #FFE9AE,0 0 26px rgba(var(--glow),.75)}
+.burbuja.ahora .r,.burbuja:hover .r{fill:#fff3c9;fill-opacity:.9}
 
-/* ---------- Portada ---------- */
-.hero{padding:2.5rem 0 4rem;overflow:clip}
-.hero-grid{display:grid;gap:2.5rem;align-items:center}
-.hero h1{font-size:clamp(4.2rem,17vw,8.2rem);margin:0}
-.lede{font-size:1.15rem;color:var(--nogal);max-width:34ch;margin-bottom:1.6rem}
-.status{display:inline-flex;align-items:center;gap:.65rem;font-size:.95rem;font-weight:500;color:var(--nogal-2);margin-bottom:1.8rem;padding:.5rem 1.1rem .5rem .9rem;border:1.5px solid var(--linea);border-radius:99px}
-.dot{width:.6rem;height:.6rem;border-radius:50%;background:var(--baldosa);flex:none}
-/* Cuando está abierto, el cartel se enciende como el neón del local */
-.status.open{color:var(--nogal);border-color:var(--neon-core);box-shadow:0 0 0 1px rgba(var(--glow),.3),0 0 16px rgba(var(--glow),.45),inset 0 0 12px rgba(var(--glow),.18);animation:cartel 1.2s 3.2s both}
-.status.open .dot{background:var(--neon-core);box-shadow:0 0 8px 2px rgba(var(--glow),.8)}
-@keyframes cartel{0%,20%{border-color:var(--linea);box-shadow:none}30%{border-color:var(--neon-core);box-shadow:0 0 12px rgba(var(--glow),.5)}38%{border-color:var(--linea);box-shadow:none}55%,100%{border-color:var(--neon-core);box-shadow:0 0 0 1px rgba(var(--glow),.3),0 0 16px rgba(var(--glow),.45),inset 0 0 12px rgba(var(--glow),.18)}}
-.actions{display:flex;flex-wrap:wrap;gap:.75rem}
-.hero-photo{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:16/10;background:var(--cal-2)}
-.hero-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* ---------- Lámparas de mimbre ---------- */
+.lampara{position:absolute;top:0;z-index:3;width:var(--a,150px);transform-origin:50% 0;pointer-events:none;will-change:transform}
+.lampara .cable{display:block;width:3px;height:var(--c,120px);margin:0 auto calc(var(--a,150px)*-.16);background:var(--nogal)}
+.lampara svg{display:block;width:100%;overflow:visible}
+.lampara::after{content:"";position:absolute;left:50%;bottom:-85%;width:260%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,214,120,.55),rgba(255,190,90,0) 64%);opacity:0;transition:opacity 1s;z-index:-1}
+.lampara .luz-in{opacity:0;transition:opacity 1s}
+.lampara.on::after,.lampara.on .luz-in{opacity:1}
 
-/* ---------- Día y noche ---------- */
-.moment{background:var(--cal-2);transition:background-color .7s ease,color .7s ease}
-.moment-grid{display:grid;gap:2.5rem;align-items:center}
-.moments{display:inline-flex;gap:.25rem;padding:.25rem;border:1.5px solid var(--linea);border-radius:calc(var(--r) + 4px);margin:.6rem 0 1.6rem;transition:border-color .7s}
-.moments button{font:inherit;font-weight:600;font-size:.95rem;color:var(--nogal-2);background:none;border:0;padding:.6rem 1.15rem;border-radius:var(--r);cursor:pointer;transition:background .3s,color .3s}
-.moments button[aria-selected="true"]{background:var(--nogal);color:var(--cal)}
-.moment-text{min-height:12rem}
-.moment-text h3{margin-bottom:.5rem;font-size:1.7rem}
+/* ---------- Helechos que asoman ---------- */
+.helecho{position:absolute;z-index:2;width:clamp(210px,30vw,420px);pointer-events:none}
+.helecho svg{display:block;width:100%;overflow:visible}
+.fr{animation:mecer 6.5s ease-in-out infinite alternate}
+@keyframes mecer{from{transform:rotate(-1.8deg)}to{transform:rotate(2.2deg)}}
+
+/* ---------- De día y de noche ---------- */
+section{position:relative}
+.moment{overflow:clip;padding:clamp(14.5rem,20vw,17rem) 0 clamp(4rem,9vw,7rem);background:var(--mimbre);transition:background-color .7s,color .7s}
+.moment .l1{--a:clamp(120px,15vw,190px);--c:clamp(50px,6vw,80px);left:8%}
+.moment .l2{--a:clamp(92px,11vw,140px);--c:clamp(20px,3vw,40px);right:9%}
+.moment-grid{position:relative;z-index:4;display:grid;gap:2.5rem;align-items:center}
+.moments{display:inline-flex;margin:1.2rem 0 1.6rem;padding:5px;border-radius:99px;background:rgba(43,29,20,.12)}
+.moments button{font:inherit;font-weight:700;min-height:46px;padding:0 1.5rem;border:0;border-radius:99px;background:none;color:inherit;cursor:pointer;transition:background .3s,color .3s}
+.moments button[aria-selected="true"]{background:var(--nogal);color:var(--mimbre-claro)}
+.moment-text{min-height:12.5rem}
+.moment-text h3{margin-bottom:.5rem}
 .moment-text [hidden]{display:none}
-.photo{position:relative;aspect-ratio:4/5;border-radius:var(--r);overflow:hidden;background:var(--linea)}
-.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .7s ease}
+.textlink{display:inline-flex;align-items:center;min-height:44px;margin-top:.5rem;font-weight:700;text-underline-offset:5px;text-decoration-thickness:2px}
+.photo{position:relative;aspect-ratio:9/10;border-radius:50% 50% 14px 14px/38% 38% 14px 14px;overflow:hidden;background:var(--tostado);transition:box-shadow .7s}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .7s}
 .photo img.off{opacity:0}
-.textlink{display:inline-block;margin-top:1.1rem;font-weight:600;color:var(--madera);text-underline-offset:4px;text-decoration-thickness:1.5px}
-.textlink:hover{color:var(--nogal)}
-.photo{transition:box-shadow .7s ease}
+.moment[data-m="noche"]{background:var(--nogal);color:var(--mimbre-claro)}
+.moment[data-m="noche"] .moments{background:rgba(255,240,210,.14)}
+.moment[data-m="noche"] .moments button[aria-selected="true"]{background:var(--neon);color:var(--nogal)}
 .moment[data-m="noche"] .textlink{color:var(--neon)}
-.moment[data-m="noche"] .textlink:hover{color:#fff7da}
-.moment[data-m="noche"] .photo{box-shadow:0 0 0 1px rgba(var(--glow),.45),0 0 70px rgba(var(--glow),.22)}
-.moment[data-m="noche"]{background:var(--noche);color:var(--noche-txt)}
-.moment[data-m="noche"] p{color:var(--noche-muted)}
-.moment[data-m="noche"] .moments{border-color:var(--noche-2)}
-.moment[data-m="noche"] .moments button{color:var(--noche-muted)}
-.moment[data-m="noche"] .moments button[aria-selected="true"]{background:var(--neon);color:var(--nogal);box-shadow:0 0 18px rgba(var(--glow),.45)}
+.moment[data-m="noche"] .photo{box-shadow:0 0 90px rgba(var(--glow),.3)}
+.moment[data-m="noche"] .cable{background:#8b6a4c}
 .moment[data-m="noche"] :focus-visible{outline-color:var(--neon)}
 
-/* ---------- Horario y mapa ---------- */
-.visit-grid{display:grid;gap:3rem}
-.days{margin-top:1.8rem;background:#fff;border:1px solid var(--linea);border-top:1.5px solid var(--nogal);border-radius:var(--r);padding:0 .5rem}
-.day{display:grid;grid-template-columns:7.5rem 1fr;gap:.25rem 1rem;align-items:baseline;padding:.85rem .2rem .85rem .8rem;border-bottom:1px solid var(--linea)}
-.day dt{font-family:var(--serif);font-weight:700;font-size:1.3rem;line-height:1.2}
-.day dd{color:var(--nogal-2);display:flex;flex-wrap:wrap;gap:.1rem 1.4rem;font-variant-numeric:tabular-nums}
+/* ---------- Horario: rótulo de madera ---------- */
+.visit{padding:clamp(5rem,10vw,8rem) 0;background:var(--mimbre-claro);overflow:clip}
+.moment .helecho{left:-7rem;bottom:-3rem}
+.visit .helecho{right:-3rem;top:-2.5rem;transform:rotate(194deg)}
+.visit-grid{display:grid;gap:2.5rem;position:relative;z-index:3}
+.days{margin-top:1.8rem;padding:.8rem 1.4rem;border-radius:8px;color:var(--mimbre-claro);
+  background:repeating-linear-gradient(2deg,rgba(255,210,150,.05) 0 2px,transparent 2px 9px),var(--nogal-2);box-shadow:0 7px 0 var(--nogal)}
+.day{display:grid;grid-template-columns:8.5rem 1fr;gap:.1rem 1rem;align-items:center;min-height:60px;padding:.35rem 0}
+.day+.day{border-top:2px solid rgba(0,0,0,.3)}
+.day dt{font-family:var(--rotulo);font-weight:700;font-size:1.4rem;line-height:1.1}
+.day dd{display:flex;flex-wrap:wrap;gap:0 1.4rem;font-variant-numeric:lining-nums tabular-nums}
 .day dd span{white-space:nowrap}
-.day.closed dd{font-style:italic}
-.day.today{background:linear-gradient(90deg,rgba(var(--glow),.22),rgba(var(--glow),0) 85%);box-shadow:inset 3px 0 0 var(--neon-core)}
-.day.today dd{color:var(--nogal)}
-.day dt small{display:block;font-family:var(--sans);font-size:.8rem;font-weight:500;color:var(--madera)}
-.map{border-radius:var(--r);overflow:hidden;border:1px solid var(--linea);background:#fff;display:flex;flex-direction:column;min-height:360px}
-/* Mapa de Google en tonos claros y neutros, a juego con la pared encalada */
-.map-embed{position:relative;flex:1;min-height:320px;background:var(--cal)}
-.map-embed iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:grayscale(1) contrast(.95) brightness(1.08)}
-.address{padding:1.1rem 1.25rem;display:flex;flex-wrap:wrap;gap:.8rem 1.2rem;align-items:center;justify-content:space-between;border-top:1px solid var(--linea)}
-.address strong{font-family:var(--serif);font-size:1.3rem;display:block;line-height:1.2}
-.address span{color:var(--nogal-2);font-size:.95rem}
+.day.closed{opacity:.72}
+.day.today{color:var(--neon);font-weight:700}
+.day dt small{display:inline-block;margin-left:.5rem;font-family:var(--sans);font-size:.85rem;font-weight:700;padding:.12rem .5rem;border-radius:99px;background:var(--neon);color:var(--nogal);vertical-align:.18em}
+.aviso-visita{margin:1.4rem 0 0}
+.map{border-radius:8px;overflow:hidden;background:var(--tostado);display:flex;flex-direction:column;min-height:420px}
+.map-embed{position:relative;flex:1;min-height:300px}
+.map-embed iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:sepia(.55) saturate(.8)}
+.address{padding:1.1rem 1.3rem;display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;justify-content:space-between}
+.address strong{font-family:var(--rotulo);font-size:1.4rem;display:block;line-height:1.15}
 
-/* ---------- Reseñas ---------- */
-.reviews{background:var(--noche);color:var(--noche-txt)}
-.reviews .rv-head p,.reviews .rv-cta p,.reviews .rv-fallback p,.reviews .rv-attr,.reviews .rv-count{color:var(--noche-muted)}
-.reviews .btn-line{color:var(--noche-txt);border-color:rgba(243,235,221,.45)}
-.reviews .btn-line:hover{background:var(--noche-txt);color:var(--nogal)}
-.reviews .rv-attr a{color:var(--neon)}
+/* ---------- Reseñas e Instagram ---------- */
+.reviews{padding:clamp(4.5rem,9vw,7rem) 0;background:var(--castano);color:var(--mimbre-claro)}
 .reviews :focus-visible{outline-color:var(--neon)}
-.rv-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:1.2rem 2rem;margin-bottom:2rem}
-.rv-head h2{margin-bottom:.4rem}
+.reviews .btn-line:hover{background:var(--mimbre-claro);border-color:var(--mimbre-claro);color:var(--nogal)}
+.rv-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:1rem 2rem;margin-bottom:1.6rem}
+.rv-head h2{margin:0}
 .rv-score{display:flex;align-items:center;gap:1rem}
-.rv-score[hidden]{display:none}
-.rv-num{font-family:var(--serif);font-weight:700;font-size:3.6rem;line-height:1}
-.stars{--p:100%;display:inline-block;font-size:1.1rem;letter-spacing:.12em;line-height:1;background:linear-gradient(90deg,var(--neon-core) var(--p),var(--linea) var(--p));-webkit-background-clip:text;background-clip:text;color:transparent}
-.rv-count{display:block;color:var(--nogal-2);font-size:.88rem;margin-top:.35rem}
-.rv-list{list-style:none;display:grid;grid-auto-flow:column;grid-auto-columns:min(85%,340px);gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-1.25rem;padding:0 1.25rem 1rem}
+.rv-score[hidden],.rv-attr[hidden],.rv-fallback[hidden]{display:none}
+.rv-num{font-family:var(--rotulo);font-weight:800;font-size:3.6rem;line-height:1}
+.stars{--p:100%;display:inline-block;letter-spacing:.12em;line-height:1;background:linear-gradient(90deg,var(--neon-core) var(--p),#cbb691 var(--p));-webkit-background-clip:text;background-clip:text;color:transparent}
+.rv-count{display:block;font-size:1rem}
+.rv-list{list-style:none;display:grid;grid-auto-flow:column;grid-auto-columns:min(85%,340px);gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:1rem}
 .rv-list:empty{display:none}
-.rv-card{scroll-snap-align:start;background:#fff;border:1px solid var(--linea);border-radius:var(--r);padding:1.3rem;display:flex;flex-direction:column;gap:.8rem}
-.rv-text{color:var(--nogal);font-size:.97rem;display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden;max-width:none}
+.rv-card{scroll-snap-align:start;background:var(--mimbre-claro);color:var(--nogal);border-radius:14px;padding:1.3rem;display:flex;flex-direction:column;gap:.8rem}
+.rv-text{font-size:1.08rem;display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
 .rv-text.open{-webkit-line-clamp:unset;display:block}
-.rv-more{align-self:flex-start;background:none;border:0;padding:0;font:inherit;font-size:.88rem;font-weight:600;color:var(--madera);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
-.rv-author{display:flex;align-items:center;gap:.7rem;margin-top:auto;padding-top:.7rem;border-top:1px solid var(--linea)}
-.rv-author img{width:36px;height:36px;border-radius:50%;flex:none;background:var(--cal-2)}
-.rv-author a,.rv-author span{font-weight:600;font-size:.93rem;text-decoration:none}
-.rv-author small{display:block;color:var(--nogal-2);font-size:.8rem;font-weight:400}
-.rv-attr{color:var(--nogal-2);font-size:.85rem;margin-top:.4rem}
-.rv-attr[hidden],.rv-fallback[hidden]{display:none}
-.rv-fallback{display:flex;flex-wrap:wrap;gap:1rem 1.5rem;align-items:center}
-.rv-cta{margin-top:3.5rem;padding-top:2.2rem;border-top:1.5px solid rgba(var(--glow),.55);display:grid;gap:1.2rem;justify-items:start}
-.rv-cta p{margin-top:.35rem}
-@media (min-width:860px){
-  .rv-list{grid-auto-flow:row;grid-template-columns:repeat(3,1fr);overflow:visible;margin-inline:0;padding:0}
-  .rv-cta{grid-template-columns:1fr auto;align-items:center}
-}
+.rv-more{align-self:flex-start;background:none;border:0;font:inherit;font-weight:700;color:var(--castano);cursor:pointer;text-decoration:underline}
+.rv-author{display:flex;align-items:center;gap:.7rem;margin-top:auto}
+.rv-author img{width:36px;height:36px;border-radius:50%}
+.rv-author a,.rv-author span{font-weight:700;text-decoration:none}
+.rv-author small{display:block;font-weight:400}
+.rv-attr{margin:.4rem 0 1.2rem}
+.rv-botones{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.8rem}
+.rv-grid{display:grid;gap:3.5rem}
+.insta h3{font-size:clamp(1.8rem,3.4vw,2.4rem)}
+.insta p{margin:.6rem 0 1.8rem}
 
-/* Hojas amarillas de fondo, muy suaves y desvaneciéndose hacia abajo, para que el fondo de la portada no quede liso */
-.hero,.visit{position:relative;isolation:isolate}
-.hero::before,.visit::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:url(fondo-pie.png) center top/260px 260px repeat;opacity:.2;
-  -webkit-mask-image:linear-gradient(#000 0%,rgba(0,0,0,.55) 45%,transparent 100%);mask-image:linear-gradient(#000 0%,rgba(0,0,0,.55) 45%,transparent 100%)}
-/* ---------- Pie: el suelo de baldosa ---------- */
-.floor{position:relative;height:190px;background:var(--cal-2);overflow:hidden}
-/* Hojas que se van difuminando hacia el pie de página */
-.floor::before{content:"";position:absolute;inset:0;background:url(fondo-pie.png) center top/260px 260px repeat;
-  -webkit-mask-image:linear-gradient(#000 0%,rgba(0,0,0,.6) 40%,transparent 100%);mask-image:linear-gradient(#000 0%,rgba(0,0,0,.6) 40%,transparent 100%)}
-footer{padding:1.5rem 0 7.5rem;background:var(--cal-2);text-align:center}
-footer .neon{font-size:3.2rem;display:inline-block}
-footer address{font-style:normal;color:var(--nogal-2);margin:.9rem 0 1.3rem}
-.social{display:flex;justify-content:center;flex-wrap:wrap;gap:.6rem 1.6rem}
-.social a{display:inline-flex;align-items:center;min-height:44px;gap:.55rem;text-decoration:none;font-weight:600}
-.social a:hover{color:var(--madera)}
+/* ---------- Pie: el suelo de baldosa hidráulica ---------- */
+.floor{height:144px;background:var(--mimbre-claro) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 72'%3E%3Cpath fill='%23F4E6C9' d='M0 0h72v72H0z'/%3E%3Cg fill='%236B4323'%3E%3Cpath d='M0 0h20A20 20 0 0 1 0 20zM72 0v20A20 20 0 0 1 52 0zM72 72H52a20 20 0 0 1 20-20zM0 72V52a20 20 0 0 1 20 20z'/%3E%3Cpath d='M36 8q9 14 0 26q-9-12 0-26zM36 64q9-14 0-26q-9 12 0 26zM8 36q14-9 26 0q-12 9-26 0zM64 36q-14-9-26 0q12 9 26 0z'/%3E%3C/g%3E%3Cg fill='%23C99F66'%3E%3Cpath d='M0 0h11A11 11 0 0 1 0 11zM72 0v11A11 11 0 0 1 61 0zM72 72H61a11 11 0 0 1 11-11zM0 72V61a11 11 0 0 1 11 11z'/%3E%3Cpath d='M22 22l9 3-6 6zM50 22l-9 3 6 6zM50 50l-9-3 6-6zM22 50l9-3-6-6z'/%3E%3C/g%3E%3Cpath d='M0 0h72v72H0z' fill='none' stroke='%23b99a6b' stroke-width='.8'/%3E%3C/svg%3E") center top/72px 72px}
+footer{padding:3rem 0 7rem;background:var(--nogal);color:var(--mimbre-claro);text-align:center}
+footer .neon{font-family:var(--script);font-size:clamp(3rem,9vw,4.6rem);line-height:1;color:#FFE9AE;max-width:none;text-shadow:0 0 4px rgba(var(--glow),.9),0 0 18px rgba(var(--glow),.7),0 0 44px rgba(var(--glow),.45)}
+footer address{font-style:normal;margin:1rem 0}
+footer :focus-visible{outline-color:var(--neon)}
+.social,.legal-links{display:flex;justify-content:center;flex-wrap:wrap;gap:0 1.5rem}
+.social a{display:inline-flex;align-items:center;min-height:44px;gap:.5rem;text-decoration:none;font-weight:700}
 .social svg{width:22px;height:22px}
-.legal-links{display:flex;flex-wrap:wrap;gap:0 1.2rem;justify-content:center;margin:1.8rem auto 0;font-size:.88rem}
-.legal-links a,.legal-links button{display:inline-flex;align-items:center;min-height:44px;color:var(--nogal-2);background:none;border:0;padding:0 .2rem;font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-.legal-links a:hover,.legal-links button:hover{color:var(--nogal)}
-.copy{margin:1.4rem auto 0;font-size:.85rem;color:var(--nogal-2)}
+.legal-links{margin-top:1rem;font-size:1.02rem}
+.legal-links a,.legal-links button{display:inline-flex;align-items:center;min-height:44px;background:none;border:0;font:inherit;color:#D8C29C;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.copy{margin:1rem auto 0;font-size:1rem;color:#D8C29C}
 
-/* ---------- Botón fijo de la carta ---------- */
-.fab{position:fixed;right:max(1.1rem,env(safe-area-inset-right));bottom:max(1.1rem,env(safe-area-inset-bottom));z-index:50;display:inline-flex;align-items:center;gap:.55rem;padding:.9rem 1.25rem;border-radius:var(--r);background:var(--neon);color:var(--nogal);font-weight:600;text-decoration:none;box-shadow:0 8px 24px rgba(43,29,20,.22),0 0 22px rgba(var(--glow),.35);transition:box-shadow .2s}
-.fab:hover{box-shadow:0 8px 24px rgba(43,29,20,.22),0 0 32px rgba(var(--glow),.7)}
-.fab svg{width:22px;height:22px;flex:none}
+/* Botón de la carta: aparece al dejar atrás las burbujas */
+.fab{position:fixed;right:max(1rem,env(safe-area-inset-right));bottom:max(1rem,env(safe-area-inset-bottom));z-index:50;box-shadow:0 6px 0 var(--castano);opacity:0;visibility:hidden;transform:translateY(20px);transition:opacity .25s,transform .25s,visibility .25s}
+.fab.ver{opacity:1;visibility:visible;transform:none}
 
-/* ---------- Escritorio ---------- */
 @media (min-width:860px){
-  section{padding:7rem 0}
-  .hero{padding:0;min-height:min(92svh,820px);display:grid;align-items:stretch}
-  .hero-grid{grid-template-columns:1fr 1.1fr;gap:4rem;align-items:stretch}
-  .hero-text{align-self:center;padding:4rem 0}
-  .hero-photo{aspect-ratio:auto;min-height:540px;border-radius:0 0 0 var(--r);margin-right:calc((min(1120px,100vw - 2.5rem) - 100vw)/2)}
   .moment-grid{grid-template-columns:1.1fr .9fr;gap:5rem}
-  .visit-grid{grid-template-columns:1fr 1fr;gap:4.5rem;align-items:start}
-  .map{position:sticky;top:2rem;min-height:520px}
+  .visit-grid{grid-template-columns:1.1fr .9fr;gap:4rem;align-items:stretch}
+  .rv-list{grid-auto-flow:row;grid-template-columns:repeat(3,1fr);overflow:visible}
+  .hero-text{padding-bottom:2rem}
+  .escena{--w:max(100cqw,198cqh);--n:38cqh}
+  .hero::after{inset-block-start:44%}
+  .estado{display:flex;align-items:center;gap:1.6rem;margin:.7rem 0 1.4rem}
+  .estado>*{margin:0}
+  .rv-grid{grid-template-columns:1.5fr 1fr;gap:4rem;align-items:end}
 }
-/* ---------- Móvil ---------- */
 @media (max-width:600px){
-  body{font-size:1rem}
+  body{font-size:1.1rem}
   .wrap{width:calc(100% - 2rem)}
-  section{padding:4rem 0}
-  .hero{padding:2rem 0 3rem}
-  .hero h1{font-size:3.9rem;text-align:center}
-  .colgante{margin-bottom:1.2rem}
-  .panel{padding:1.9rem 1.35rem .7rem}
-  .lede{font-size:1.05rem}
-  .day{grid-template-columns:6.5rem 1fr;gap:.2rem .8rem}
-  .rv-list{margin-inline:-1rem;padding:0 1rem 1rem}
-  footer .neon{font-size:2.7rem}
+  .burbujas{justify-content:space-between}
+  .day{grid-template-columns:7rem 1fr;gap:.1rem .6rem}
+  .day dt{font-size:1.2rem}
+  .day dd{gap:0 .9rem;font-size:1.02rem}
+  .days{padding:.6rem 1rem}
+  .visit .helecho{right:-6rem;top:-2.5rem}
+  .address .btn{width:100%}
 }
-@media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  *,*::before,*::after{animation:none!important;transition:none!important}
-}
+@media (max-width:600px) and (max-height:720px){.escena{--w:max(100cqw,205cqh);--n:35cqh}.aviso{padding:.45rem .9rem;margin-bottom:.9rem}.status{margin:.5rem 0 .9rem}.hero-pie{margin-top:.6rem}}
+@media (max-width:360px){.saludo{font-size:2.2rem}.burbuja{font-size:.76rem}.burbuja i{width:48px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-
 <header class="hero" id="inicio">
-  <div class="wrap hero-grid">
-    <div class="hero-text">
-      <div class="colgante"><div class="pendulo">
-        <span class="hilo hilo-i" aria-hidden="true"></span><span class="hilo hilo-d" aria-hidden="true"></span>
-        <div class="panel">
-          <svg class="madera mi" viewBox="0 0 20 56" aria-hidden="true">
-            <defs>
-              <linearGradient id="mwi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dcae70"/><stop offset=".55" stop-color="#bf8845"/><stop offset="1" stop-color="#a06f35"/></linearGradient>
-              <linearGradient id="msi" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff0cc" stop-opacity=".55"/><stop offset=".3" stop-color="#fff0cc" stop-opacity="0"/><stop offset=".62" stop-color="#3c1e08" stop-opacity="0"/><stop offset="1" stop-color="#3c1e08" stop-opacity=".45"/></linearGradient>
-              <linearGradient id="mmi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f2ee"/><stop offset=".45" stop-color="#a29d95"/><stop offset="1" stop-color="#5f5a53"/></linearGradient>
-            </defs>
-            <path id="mpi" d="M5.5 1.5H14.5Q17.5 1.5 17.5 5V11Q17.5 15 14 20Q15.3 27 17.5 40L17.8 52.5Q17.8 54.5 15.8 54.5H4.2Q2.2 54.5 2.2 52.5L2.5 40Q4.7 27 6 20Q2.5 15 2.5 11V5Q2.5 1.5 5.5 1.5Z" fill="url(#mwi)" stroke="#4a2a10" stroke-opacity=".65" stroke-width=".55"/>
-            <path d="M5.5 1.5H14.5Q17.5 1.5 17.5 5V11Q17.5 15 14 20Q15.3 27 17.5 40L17.8 52.5Q17.8 54.5 15.8 54.5H4.2Q2.2 54.5 2.2 52.5L2.5 40Q4.7 27 6 20Q2.5 15 2.5 11V5Q2.5 1.5 5.5 1.5Z" fill="url(#msi)"/>
-            <g fill="none" stroke="#5a320f" stroke-opacity=".38" stroke-width=".35" stroke-linecap="round">
-              <path d="M5.2 4Q4.8 20 6.4 40"/><path d="M7.6 6Q7.3 28 8 52"/><path d="M12.4 5Q12.8 24 11.9 46"/><path d="M14.8 8Q15.3 28 14.6 50"/>
-            </g>
-            <path d="M9.5 21.5H10.5L10.8 54.5H9.2Z" fill="#2a1507" fill-opacity=".85"/>
-            <path d="M4 40L3.6 52.5M16 40L16.4 52.5" stroke="#fff0cc" stroke-opacity=".35" stroke-width=".5" fill="none"/>
-            <rect x=".8" y="19" width="18.4" height="7" rx="3.2" fill="url(#mmi)" stroke="#3f3b36" stroke-opacity=".7" stroke-width=".5"/>
-            <path d="M4 19.4L5.6 25.6M7.6 19.4L9.2 25.6M10.8 19.4L12.4 25.6M14.4 19.4L16 25.6" stroke="#3f3b36" stroke-opacity=".45" stroke-width=".5"/>
-            <path d="M2.6 20.4H17.4" stroke="#fff" stroke-opacity=".75" stroke-width=".6" stroke-linecap="round"/>
-          </svg>
-          <svg class="madera md" viewBox="0 0 20 56" aria-hidden="true">
-            <defs>
-              <linearGradient id="mwd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dcae70"/><stop offset=".55" stop-color="#bf8845"/><stop offset="1" stop-color="#a06f35"/></linearGradient>
-              <linearGradient id="msd" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff0cc" stop-opacity=".55"/><stop offset=".3" stop-color="#fff0cc" stop-opacity="0"/><stop offset=".62" stop-color="#3c1e08" stop-opacity="0"/><stop offset="1" stop-color="#3c1e08" stop-opacity=".45"/></linearGradient>
-              <linearGradient id="mmd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f2ee"/><stop offset=".45" stop-color="#a29d95"/><stop offset="1" stop-color="#5f5a53"/></linearGradient>
-            </defs>
-            <path id="mpd" d="M5.5 1.5H14.5Q17.5 1.5 17.5 5V11Q17.5 15 14 20Q15.3 27 17.5 40L17.8 52.5Q17.8 54.5 15.8 54.5H4.2Q2.2 54.5 2.2 52.5L2.5 40Q4.7 27 6 20Q2.5 15 2.5 11V5Q2.5 1.5 5.5 1.5Z" fill="url(#mwd)" stroke="#4a2a10" stroke-opacity=".65" stroke-width=".55"/>
-            <path d="M5.5 1.5H14.5Q17.5 1.5 17.5 5V11Q17.5 15 14 20Q15.3 27 17.5 40L17.8 52.5Q17.8 54.5 15.8 54.5H4.2Q2.2 54.5 2.2 52.5L2.5 40Q4.7 27 6 20Q2.5 15 2.5 11V5Q2.5 1.5 5.5 1.5Z" fill="url(#msd)"/>
-            <g fill="none" stroke="#5a320f" stroke-opacity=".38" stroke-width=".35" stroke-linecap="round">
-              <path d="M5.2 4Q4.8 20 6.4 40"/><path d="M7.6 6Q7.3 28 8 52"/><path d="M12.4 5Q12.8 24 11.9 46"/><path d="M14.8 8Q15.3 28 14.6 50"/>
-            </g>
-            <path d="M9.5 21.5H10.5L10.8 54.5H9.2Z" fill="#2a1507" fill-opacity=".85"/>
-            <path d="M4 40L3.6 52.5M16 40L16.4 52.5" stroke="#fff0cc" stroke-opacity=".35" stroke-width=".5" fill="none"/>
-            <rect x=".8" y="19" width="18.4" height="7" rx="3.2" fill="url(#mmd)" stroke="#3f3b36" stroke-opacity=".7" stroke-width=".5"/>
-            <path d="M4 19.4L5.6 25.6M7.6 19.4L9.2 25.6M10.8 19.4L12.4 25.6M14.4 19.4L16 25.6" stroke="#3f3b36" stroke-opacity=".45" stroke-width=".5"/>
-            <path d="M2.6 20.4H17.4" stroke="#fff" stroke-opacity=".75" stroke-width=".6" stroke-linecap="round"/>
-          </svg>
-          <h1 class="neon flicker">Café Tramuntana</h1>
-        </div>
-      </div></div>
-      <p class="lede">Cafetería y cervecería en la Av. de la Pau, 34, en Ibi. Café y desayunos por la mañana; cervezas, copas y tapas por la noche.</p>
-      <div class="estado">
-        <p class="status" id="status" aria-live="polite"><span class="dot"></span><span id="status-text">Comprobando el horario…</span></p>
-        <div class="aviso" id="aviso-hero" role="status" hidden></div>
-      </div>
-      <div class="actions">
-        <a class="btn btn-neon" href="carta.html">Ver la carta</a>
-        <a class="btn btn-line" href="#visitanos">Horario y cómo llegar</a>
-      </div>
-    </div>
-    <figure class="hero-photo">
-      <img src="fondo.jpg" alt="Interior de Café Tramuntana: pared de ladrillo blanco, lámparas de mimbre, helechos y el neón con el nombre del local" width="1600" height="1000" fetchpriority="high">
-    </figure>
+  <div class="escena">
+    <img src="fondo.webp" alt="Interior de Café Tramuntana: pared de ladrillo blanco, lámparas de mimbre, helechos y el neón con el nombre del local" width="1600" height="1000" fetchpriority="high">
+    <img class="apagado" src="neon-apagado.webp" alt="" width="399" height="155">
+    <div class="hora"></div>
   </div>
+  <div class="penumbra"></div>
+  <div class="hero-text"><div class="wrap">
+    <h1 class="oculto">Café Tramuntana, cafetería y cervecería en Ibi</h1>
+    <p class="saludo" id="saludo">¿Qué te apetece?</p>
+    <div class="estado"><p class="status" id="status" aria-live="polite"><span class="dot"></span><span id="status-text">Comprobando el horario…</span></p>
+    <div class="aviso" id="aviso-hero" role="status" hidden></div></div>
+    <nav aria-label="La carta"><ul class="burbujas" id="burbujas"></ul></nav>
+    <p class="hero-pie"><a href="carta.html">Ver toda la carta</a><a href="#visitanos">Horario y cómo llegar</a></p>
+  </div></div>
 </header>
 
 <main>
 <section class="moment" id="nosotros" data-m="dia">
+  <div class="lampara l1" data-lampara="ancha"></div>
+  <div class="lampara l2" data-lampara="alta"></div>
+  <div class="helecho" data-helecho></div>
   <div class="wrap moment-grid">
     <div>
       <h2>Un mismo local, dos maneras de vivirlo</h2>
@@ -406,6 +309,7 @@ footer address{font-style:normal;color:var(--nogal-2);margin:.9rem 0 1.3rem}
 </section>
 
 <section class="visit" id="visitanos">
+  <div class="helecho" data-helecho></div>
   <div class="wrap visit-grid">
     <div>
       <h2>Cuándo abrimos</h2>
@@ -429,34 +333,25 @@ footer address{font-style:normal;color:var(--nogal-2);margin:.9rem 0 1.3rem}
 <section class="reviews" id="resenas" aria-labelledby="t-resenas">
   <div class="wrap">
     <div class="rv-head">
-      <div>
-        <h2 id="t-resenas">Lo que dicen de nosotros</h2>
-        <p>Opiniones de clientes en Google.</p>
-      </div>
+      <h2 id="t-resenas">¿Ya nos has visitado?</h2>
       <div class="rv-score" id="rv-score" hidden>
         <span class="rv-num" id="rv-num"></span>
         <div><span class="stars" id="rv-stars" aria-hidden="true">★★★★★</span><span class="rv-count" id="rv-count"></span></div>
       </div>
     </div>
-
     <ul class="rv-list" id="rv-list" aria-label="Reseñas de clientes"></ul>
     <p class="rv-attr" id="rv-attr" hidden>Reseñas de Google. <a id="rv-all" href="#" target="_blank" rel="noopener">Ver todas</a></p>
-
-    <div class="rv-fallback" id="rv-fallback">
-      <p>Las opiniones de nuestros clientes están en nuestra ficha de Google.</p>
-      <a class="btn btn-line" id="rv-fallback-link" href="#" target="_blank" rel="noopener">Ver las reseñas en Google</a>
+    <div class="rv-grid"><div>
+    <p>Tu opinión ayuda a que más gente de Ibi nos descubra. Solo te llevará un minuto.</p>
+    <div class="rv-botones">
+      <a class="btn btn-neon" id="rv-write" href="#" target="_blank" rel="noopener">Escribir una reseña</a>
+      <span class="rv-fallback" id="rv-fallback"><a class="btn btn-line" id="rv-fallback-link" href="#" target="_blank" rel="noopener">Leer las reseñas en Google</a></span>
     </div>
-
-    <div class="rv-cta">
-      <div>
-        <h3>¿Ya nos has visitado?</h3>
-        <p>Tu opinión ayuda a que más gente de Ibi nos descubra. Solo te llevará un minuto.</p>
-      </div>
-      <a class="btn btn-neon" id="rv-write" href="#" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"/></svg>
-        Escribir una reseña
-      </a>
     </div>
+    <div class="insta">
+      <h3>Estamos en Instagram</h3><p>Síguenos en @tramuntanaibi.</p>
+      <a class="btn btn-line" href="https://www.instagram.com/tramuntanaibi" target="_blank" rel="noopener">Abrir Instagram</a>
+    </div></div>
   </div>
 </section>
 </main>
@@ -486,11 +381,73 @@ footer address{font-style:normal;color:var(--nogal-2);margin:.9rem 0 1.3rem}
   </div>
 </footer>
 
-<a class="fab" href="carta.html">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h12v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8z"/><path d="M16 10h2a2.5 2.5 0 0 1 0 5h-2"/><path d="M8 2.5c0 1.2 1 1.3 1 2.5M12 2.5c0 1.2 1 1.3 1 2.5"/></svg>
-  Ver la carta
-</a>
+<a class="fab btn btn-neon" id="fab" href="carta.html">Ver la carta</a>
 
+<script src="dibujos.js"></script>
+<script>
+/* =====================================================================
+   PORTADA SEGÚN LA HORA: saludo, luz y burbuja encendida.
+   Para ver otra hora: index.html?hora=9, ?hora=14, ?hora=18 o ?hora=22
+   ===================================================================== */
+(function(){
+  var MOMENTOS=[
+    {id:'manana',  desde:6,   saludo:'¿Te pongo un café?',        carta:'cafes'},
+    {id:'mediodia',desde:12,  saludo:'¿Hace un bocadillo?',       carta:'bocadillos'},
+    {id:'tarde',   desde:16.5,saludo:'¿Nos tomamos una caña?',    carta:'cervezas'},
+    {id:'noche',   desde:20.5,saludo:'¿Te preparo una copa?',     carta:'cocteles'}
+  ];
+  var CATS=[{id:'cafes',title:'Cafés'},{id:'tapas',title:'Tapas'},{id:'bocadillos',title:'Bocadillos'},{id:'cervezas',title:'Cervezas'},{id:'cocteles',title:'Coctelería'}];
+  try{var c=JSON.parse(localStorage.getItem('tr-carta-v1')||'null');if(c&&c.length&&c.length<=6&&c[0].id)CATS=c}catch(e){}
+
+  var q=parseFloat(new URLSearchParams(location.search).get('hora'));
+  function hora(){
+    if(!isNaN(q))return q;
+    var p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Madrid',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date()).split(':');
+    return (+p[0]%24)+p[1]/60;
+  }
+  var puesto=null;
+  function poner(){
+    var h=hora(),m=MOMENTOS[3];
+    MOMENTOS.forEach(function(x){if(h>=x.desde)m=x});if(h<6)m=MOMENTOS[3];
+    if(m===puesto)return;puesto=m;
+    document.documentElement.dataset.hora=m.id;
+    document.getElementById('saludo').textContent=m.saludo;
+    var ul=document.getElementById('burbujas');ul.textContent='';
+    CATS.forEach(function(c){
+      var li=document.createElement('li'),a=document.createElement('a'),i=document.createElement('i');
+      a.className='burbuja'+(c.id===m.carta?' ahora':'');a.href='carta.html#'+c.id;
+      i.innerHTML=TR.icono(c.id);a.appendChild(i);a.appendChild(document.createTextNode(TR.corto(c.title)));
+      li.appendChild(a);ul.appendChild(li);
+    });
+  }
+  poner();setInterval(poner,60000);
+  TR.llenar();
+
+  /* El botón fijo solo sale cuando las burbujas ya no se ven */
+  var fab=document.getElementById('fab');
+  new IntersectionObserver(function(e){fab.classList.toggle('ver',!e[0].isIntersecting)}).observe(document.getElementById('burbujas'));
+
+  /* Las lámparas se encienden al llegar y se balancean con el movimiento de la página */
+  var L=[].map.call(document.querySelectorAll('.lampara'),function(el,i){return {el:el,a:0,v:0,k:i?34:22,s:i?-1:1}});
+  var ver=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;e.target.classList.add('on');L.forEach(function(l){if(l.el===e.target)l.v+=26*l.s});arrancar()})},{threshold:.5});
+  var quieto=matchMedia('(prefers-reduced-motion: reduce)').matches,vivo=false,antes=0,y0=scrollY;
+  L.forEach(function(l){ver.observe(l.el)});
+  function paso(t){
+    var dt=Math.min(.033,(t-antes)/1000||.016),mueve=false;antes=t;
+    L.forEach(function(l){
+      l.v+=(-l.k*l.a-1.1*l.v)*dt;l.a+=l.v*dt;
+      if(Math.abs(l.a)>.03||Math.abs(l.v)>.05)mueve=true;else l.a=l.v=0;
+      l.el.style.transform='rotate('+l.a.toFixed(2)+'deg)';
+    });
+    vivo=mueve;if(mueve)requestAnimationFrame(paso);
+  }
+  function arrancar(){if(quieto||vivo)return;vivo=true;antes=performance.now();requestAnimationFrame(paso)}
+  addEventListener('scroll',function(){
+    var d=Math.max(-60,Math.min(60,scrollY-y0));y0=scrollY;
+    L.forEach(function(l){l.v=Math.max(-32,Math.min(32,l.v+d*.1*l.s))});arrancar();
+  },{passive:true});
+})();
+</script>
 <script>
 (function(){
   /* Horario habitual (copia de seguridad). Índice 0 = domingo. Minutos desde medianoche.
@@ -651,13 +608,6 @@ footer address{font-style:normal;color:var(--nogal-2);margin:.9rem 0 1.3rem}
 
   document.getElementById('year').textContent=new Date().getFullYear();
 
-  /* El letrero se balancea como un péndulo colgado del techo: mide cuánto hay del techo al letrero */
-  function techo(){
-    var c=document.querySelector('.colgante'),hero=document.querySelector('.hero');if(!c||!hero)return;
-    document.documentElement.style.setProperty('--techo',Math.max(0,c.offsetTop-hero.offsetTop)+'px');
-  }
-  techo();window.addEventListener('resize',techo);
-  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(techo);
 
 })();
 </script>

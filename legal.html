@@ -7,26 +7,26 @@
 <title>Información legal · Café Tramuntana</title>
 <meta name="description" content="Aviso legal, política de privacidad y política de cookies de Café Tramuntana, Ibi.">
 <meta name="robots" content="noindex, follow">
-<meta name="theme-color" content="#F7F7F4">
+<meta name="theme-color" content="#F4E6C9">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Instrument+Sans:wght@400;500;600&family=Sacramento&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Sacramento&family=Sansita:wght@700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --ink:#F7F7F4; --espresso:#FFFFFF; --roast:#DCD9D1; --nogal:#2B1D14;
-  --copper:#F5C451; --copper-soft:#8B5A2B;
-  --cream:#2B1D14; --foam:#5E4E42;
+  --ink:#F4E6C9; --espresso:#FFF9EC; --roast:#D3B98B; --nogal:#2B1D14;
+  --copper:#F5C451; --copper-soft:#7A4D23;
+  --cream:#2B1D14; --foam:#5F4632;
   --radius:18px;
-  --serif:'Cormorant Garamond',Georgia,serif;
-  --sans:'Instrument Sans',system-ui,sans-serif;
+  --serif:'Sansita',Georgia,serif;
+  --sans:'Alegreya Sans',system-ui,sans-serif;
   --script:'Sacramento','Brush Script MT',cursive;
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{background:var(--ink);color:var(--cream);font-family:var(--sans);line-height:1.7;font-size:1rem;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{background:var(--ink);color:var(--cream);font-family:var(--sans);line-height:1.6;font-size:1.1rem;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:var(--copper-soft)}
 button{font:inherit}
-:focus-visible{outline:2px solid #8B5A2B;outline-offset:3px}
+:focus-visible{outline:2px solid #7A4D23;outline-offset:3px}
 .wrap{width:min(720px,100% - 2.5rem);margin-inline:auto}
 
 /* ---------- Cabecera ---------- */
@@ -39,7 +39,7 @@ button{font:inherit}
 .top p{color:var(--foam);margin:.5rem auto 0;font-size:.9rem}
 
 /* ---------- Navegación ---------- */
-.nav{position:sticky;top:0;z-index:40;background:rgba(247,247,244,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--roast);padding-top:env(safe-area-inset-top)}
+.nav{position:sticky;top:0;z-index:40;background:rgba(244,230,201,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--roast);padding-top:env(safe-area-inset-top)}
 .nav-scroll{display:flex;gap:.55rem;overflow-x:auto;padding:.8rem 1.25rem;scrollbar-width:none}
 .nav-scroll::-webkit-scrollbar{display:none}
 .chip{flex:none;white-space:nowrap;text-decoration:none;color:var(--foam);background:var(--espresso);border:1px solid var(--roast);padding:.6rem 1.15rem;border-radius:99px;font-weight:600;font-size:.88rem;transition:background .25s,color .25s,border-color .25s}
@@ -53,7 +53,7 @@ main{padding:1.5rem 0 7rem}
 .doc:last-of-type{border-bottom:0}
 .doc h2{font-family:var(--serif);font-weight:700;font-size:clamp(1.8rem,6.5vw,2.5rem);line-height:1.15;margin-bottom:1rem}
 .doc h3{font-family:var(--serif);font-weight:700;font-size:1.2rem;color:var(--cream);margin:1.8rem 0 .5rem}
-.doc p,.doc li{color:var(--foam);font-size:.95rem}
+.doc p,.doc li{color:var(--foam);font-size:1.1rem}
 .doc p{margin-bottom:.9rem;max-width:65ch}
 .doc ul{padding-left:1.2rem;margin-bottom:.9rem}
 .doc li{margin-bottom:.35rem}
@@ -87,7 +87,7 @@ footer{padding:2.5rem 0 7rem;text-align:center;border-top:1px solid var(--roast)
 footer a{color:var(--cream);display:inline-block;padding:12px 3px}
 
 /* ---------- FAB ---------- */
-.fab{position:fixed;right:max(1.1rem,env(safe-area-inset-right));bottom:max(1.1rem,env(safe-area-inset-bottom));z-index:50;display:inline-flex;align-items:center;justify-content:center;width:3.6rem;height:3.6rem;border-radius:50%;background:var(--copper);color:var(--nogal);text-decoration:none;box-shadow:0 10px 30px rgba(43,29,20,.16),0 0 0 4px rgba(247,247,244,.6);transition:transform .25s,background .25s}
+.fab{position:fixed;right:max(1.1rem,env(safe-area-inset-right));bottom:max(1.1rem,env(safe-area-inset-bottom));z-index:50;display:inline-flex;align-items:center;justify-content:center;width:3.6rem;height:3.6rem;border-radius:50%;background:var(--copper);color:var(--nogal);text-decoration:none;box-shadow:0 10px 30px rgba(43,29,20,.16),0 0 0 4px rgba(244,230,201,.6);transition:transform .25s,background .25s}
 .fab:hover{background:#FFD978;transform:translateY(-3px)}
 .fab svg{width:26px;height:26px}
 
@@ -102,7 +102,7 @@ footer a{color:var(--cream);display:inline-block;padding:12px 3px}
   .doc{padding:2rem 0 .8rem}
   .doc h2{font-size:1.6rem}
   .doc h3{font-size:1.08rem;margin-top:1.5rem}
-  .doc p,.doc li{font-size:.88rem;color:#5E4E42;line-height:1.6}
+  .doc p,.doc li{font-size:1.04rem;color:#5F4632;line-height:1.6}
   .fab{width:3.2rem;height:3.2rem}
 }
 

@@ -66,10 +66,10 @@ var GA_ID = 'G-XXXXXXXXXX';
   var css =
     '.ck{position:fixed;left:50%;bottom:max(1rem,env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;z-index:100;' +
     'width:min(560px,calc(100% - 2rem));background:#2B1D14;color:#F3EBDD;border:1px solid #2B1D14;border-radius:10px;' +
-    'box-shadow:0 14px 40px rgba(43,29,20,.35);padding:1.25rem 1.3rem;font-family:"Instrument Sans",system-ui,sans-serif;font-size:.9rem;line-height:1.55;' +
+    'box-shadow:0 14px 40px rgba(43,29,20,.35);padding:1.25rem 1.3rem;font-family:"Alegreya Sans",system-ui,sans-serif;font-size:1.05rem;line-height:1.45;' +
     'transition:opacity .4s ease,transform .4s ease}' +
     '.ck.show{opacity:1;transform:translate(-50%,0)}' +
-    '.ck h2{font-family:"Cormorant Garamond",Georgia,serif;font-size:1.45rem;font-weight:700;margin:0 0 .35rem}' +
+    '.ck h2{font-family:"Sansita",Georgia,serif;font-size:1.45rem;font-weight:700;margin:0 0 .35rem}' +
     '.ck p{color:#C9B9A4;margin:0 0 1rem;max-width:none}' +
     '.ck p a{color:#F5C451}' +
     '.ck-actions{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}' +
@@ -78,7 +78,7 @@ var GA_ID = 'G-XXXXXXXXXX';
     '.ck .ck-no{background:#F5C451;color:#2B1D14}' +
     '.ck button:hover{box-shadow:0 0 18px rgba(255,176,46,.55)}' +
     '.ck button:focus-visible{outline:2px solid #F5C451;outline-offset:3px}' +
-    '@media (max-width:520px){.ck{padding:.85rem .95rem;font-size:.8rem;line-height:1.45;width:calc(100% - 1.2rem);bottom:max(.6rem,env(safe-area-inset-bottom))}.ck h2{font-size:1.2rem;margin-bottom:.2rem}.ck p{margin-bottom:.65rem}.ck button{padding:.6rem .8rem}}' +
+    '@media (max-width:520px){.ck{padding:.85rem .95rem;font-size:.96rem;line-height:1.4;width:calc(100% - 1.2rem);bottom:max(.6rem,env(safe-area-inset-bottom))}.ck h2{font-size:1.2rem;margin-bottom:.2rem}.ck p{margin-bottom:.65rem}.ck button{padding:.6rem .8rem}}' +
     '@media (prefers-reduced-motion:reduce){.ck{transition:none}}';
 
   var banner;
